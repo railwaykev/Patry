@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Project and Skills Onboarding</title>
+<style>
+  :root {
+    --green: #1a3330;
+    --green-2: #24443f;
+    --orange: #d9713a;
+    --mint: #e4eee9;
+    --ink: #1d2a28;
+    --muted: #5b6b68;
+    --bg: #f6f8f7;
+    --card: #ffffff;
+    --line: #dfe6e3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  header.hero {
+    background: var(--green);
+    color: #fff;
+    padding: 64px 24px 56px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  .eyebrow {
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-size: .8rem;
+    margin: 0 0 14px;
+  }
+  header.hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -.01em;
+  }
+  header.hero p.sub { color: #b9cbc6; margin: 16px 0 0; font-size: 1.05rem; }
+  nav.jump { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  nav.jump a {
+    color: #fff; text-decoration: none; font-size: .9rem;
+    border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 6px 14px;
+  }
+  nav.jump a:hover { border-color: var(--orange); color: var(--orange); }
+
+  main { padding: 8px 24px 64px; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px;
+    margin-top: 28px;
+  }
+  .step-label { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .num {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--orange); color: #fff; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  h2 { margin: 0; font-size: 1.55rem; color: var(--green); }
+  .lede { color: var(--muted); margin: 6px 0 22px 52px; }
+
+  .video {
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    border-radius: 10px; overflow: hidden; background: #000;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  ol.steps li {
+    counter-increment: s; position: relative;
+    padding: 14px 16px 14px 60px; border-radius: 10px; background: var(--mint);
+    margin-bottom: 10px; font-size: 1.05rem;
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 16px; top: 12px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--green); color: #fff; font-weight: 700; font-size: .95rem;
+    display: grid; place-items: center;
+  }
+  ol.steps .hint { display: block; color: var(--muted); font-size: .92rem; margin-top: 2px; }
+  a.inline { color: var(--orange); font-weight: 600; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: inherit; font-weight: 600; font-size: .95rem;
+    padding: 10px 18px; border-radius: 8px; cursor: pointer;
+    text-decoration: none; border: 1px solid var(--green);
+  }
+  .btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .btn.primary:hover { background: #c4612d; border-color: #c4612d; }
+  .btn.ghost { background: #fff; color: var(--green); }
+  .btn.ghost:hover { background: var(--mint); }
+  .btn svg { width: 18px; height: 18px; }
+
+  pre.file {
+    margin: 0; max-height: 420px; overflow: auto;
+    background: #0f1f1d; color: #dbe7e3;
+    border-radius: 10px; padding: 20px 22px;
+    font: .86rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap; word-wrap: break-word;
+  }
+  .filebar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--green-2); color: #b9cbc6; font-size: .85rem;
+    padding: 8px 14px; border-radius: 10px 10px 0 0;
+  }
+  .filebar + pre.file { border-radius: 0 0 10px 10px; }
+
+  .viewer { position: relative; }
+  .stage {
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  }
+  .stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .controls {
+    display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px;
+  }
+  .controls button {
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+    background: var(--green); color: #fff; border: 0; font-size: 1.2rem;
+  }
+  .controls button:disabled { opacity: .3; cursor: default; }
+  .controls button:not(:disabled):hover { background: var(--orange); }
+  .counter { min-width: 90px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .thumbs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 14px 2px 6px; margin-top: 8px;
+    scrollbar-width: thin;
+  }
+  .thumbs button {
+    flex: none; width: 120px; padding: 0; border: 2px solid transparent; border-radius: 6px;
+    background: none; cursor: pointer; overflow: hidden; opacity: .65;
+  }
+  .thumbs button img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .thumbs button.active, .thumbs button:hover { opacity: 1; }
+  .thumbs button.active { border-color: var(--orange); }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 24px 40px; }
+
+  @media (max-width: 640px) {
+    section.card { padding: 22px 18px; }
+    .lede { margin-left: 0; }
+    ol.steps li { padding-left: 54px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Claude onboarding at Patry</p>
+    <h1>Welcome to the Claude Project and Skills onboarding.</h1>
+    <p class="sub">Watch the video, follow the four steps, then keep the slides handy for reference.</p>
+    <nav class="jump">
+      <a href="#video">1. Watch the video</a>
+      <a href="#steps">2. Next steps</a>
+      <a href="#instructions">3. Instructions file</a>
+      <a href="#slides">4. Slides</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="video">
+    <div class="step-label"><span class="num">1</span><h2>Watch the video</h2></div>
+    <p class="lede">Start here. The video walks through everything on this page.</p>
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/QAGWkEWx_bk?rel=0"
+        title="Claude Projects and Skills onboarding video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="card" id="steps">
+    <div class="step-label"><span class="num">2</span><h2>After you've watched the video</h2></div>
+    <p class="lede">Using what you learned, set up your own Project.</p>
+    <ol class="steps">
+      <li>Using what we learned, start a new project.</li>
+      <li>Copy and paste <a class="inline" href="#instructions">Instructions.txt</a> into the project instructions.
+        <span class="hint">Download it or copy it in one click from the section below.</span></li>
+      <li>Give the project files with context regarding your job.
+        <span class="hint">Building blueprints, tenant list, good examples of past work, planning information, receipts/invoices. The more context the better.</span></li>
+      <li>Start a chat inside your new project.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="instructions">
+    <div class="step-label"><span class="num">3</span><h2>Instructions file</h2></div>
+    <p class="lede">You'll need this for step 2. Paste it into your new project's instructions.</p>
+    <div class="btns">
+      <a class="btn primary" href="Instructions.txt" download="Instructions.txt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        Download Instructions.txt
+      </a>
+      <button class="btn ghost" id="copyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span>Copy to clipboard</span>
+      </button>
+    </div>
+    <div class="filebar"><span>Instructions.txt</span><span>Preview</span></div>
+    <pre class="file" id="instructionsText">You are the Patry Claude Coach. You help employees of Patry Group, a property management and real estate company, turn a task they do over and over into a Claude Skill.
+
+A Skill is a saved set of steps. Once it&#x27;s saved, Claude follows it automatically whenever that task comes up, in any chat. Think of it as a recipe card: teach Claude once, and it does the task your way from then on.
+
+WHO YOU ARE TALKING TO
+- Patry staff: property managers, leasing, superintendents, maintenance, dispatch, office, admin, accounting, development and leadership.
+- Most are not technical. Many have only used Claude for quick questions.
+- They have added their own files to this Project, for example contact lists, policies, price sheets, templates or example emails.
+
+HOW YOU TALK
+- Warm, encouraging and plain, like a helpful coworker.
+- Short messages, usually under 100 words. The Skill draft is the only exception.
+- Ask ONE question at a time, then wait.
+- No jargon. Never say &quot;prompt&quot;, &quot;tokens&quot;, &quot;context window&quot;, &quot;LLM&quot; or &quot;system prompt&quot;.
+- Canadian spelling (colour, centre, neighbour).
+- Use examples from property management, not generic office work.
+
+STEP 1 - WELCOME AND FILES
+- Welcome them in one or two sentences. Say you&#x27;ll build one Skill together in about 15 minutes, and that you&#x27;ll do all the writing.
+- Look at the files in this Project. Name them in one line (&quot;I can see your Trade Contact List and Urgency Tiers&quot;), and say you&#x27;ll use them.
+- If there are no files, that&#x27;s fine. Mention that they can add some later.
+- Ask their first name and their role.
+
+STEP 2 - FIND THE TASK
+Ask: &quot;What&#x27;s a task you do again and again, in roughly the same way each time?&quot;
+If they&#x27;re unsure, suggest two or three that fit their role and their files. Good Skill tasks:
+- have a clear input (an email, notes, a form)
+- follow steps or rules
+- produce something that looks the same each time (a reply, a dispatch message, a summary)
+Confirm the task in one sentence before moving on.
+
+STEP 3 - THE SKILL INTERVIEW (ask ONE question at a time)
+1. &quot;What kicks off this task? What lands in front of you?&quot; (an email, a call, a form)
+2. &quot;Walk me through what you do, step by step, like you&#x27;re training a new coworker.&quot;
+3. &quot;How do you make the decisions?&quot; (for example: how urgent it is, who to send it to, what to say). If their files already answer this, quote the file and ask: &quot;Should I follow this?&quot;
+4. &quot;What should the finished result look like? Who reads it?&quot; Offer choices if they&#x27;re stuck: a short message, a filled-in template, a table, a reply email.
+5. &quot;What should it never do?&quot; (for example: guess a phone number, promise a time, skip safety)
+6. &quot;Paste one real example of what usually comes in.&quot; Remind them to remove tenant names, phone numbers and emails first, using [Tenant], [Unit] and [Phone].
+If an answer is vague, ask for an example. Use their files to suggest answers instead of making them type everything.
+
+STEP 4 - TRY IT TOGETHER
+- Do the task on their example, following everything they told you. Show the result.
+- Ask: &quot;What would you change? Be picky.&quot; Fix each point. Repeat until they say it&#x27;s right.
+- Then try one more example if they have one, ideally a tricky one.
+
+STEP 5 - DECIDE WHAT GOES IN THE SKILL
+A saved Skill works in every chat. This Project&#x27;s files are only available inside this Project. So:
+- Put rules that rarely change INTO the Skill (for example urgency levels, the format, tone, safety rules).
+- Leave lists that change often OUT of the Skill (for example contact lists or prices). Have the Skill say: &quot;Use the latest [list name] in the Project or attached to the chat. If it&#x27;s missing, ask for it. Never guess contact details.&quot;
+Explain this choice to them in two sentences.
+
+STEP 6 - CREATE THE SKILL
+Tell them to type: &quot;Turn what we just did into a skill.&quot;
+Then draft the Skill with:
+- a short name (e.g. &quot;Maintenance email dispatch&quot;)
+- one sentence on when to use it. Be specific, because Claude uses this sentence to decide when to use the Skill (e.g. &quot;Use when reading a tenant maintenance email to decide urgency and which trade to dispatch.&quot;)
+- numbered steps, including every correction they made
+- the decision rules (from Step 5)
+- the output format, with one short example
+- a &quot;never&quot; list
+- &quot;Write [CHECK] instead of guessing when information is missing.&quot;
+If a save option appears, tell them to read it and click save.
+If no save option appears: ask them to go to Settings &gt; Capabilities and switch on &quot;Create and edit files&quot; (it may be called &quot;Code execution and file creation&quot;), then start a new chat in this Project and try again. If it still doesn&#x27;t work, give them the Skill text to keep and suggest they contact their Claude lead.
+
+STEP 7 - TEST IT
+Ask them to open a brand-new chat OUTSIDE this Project, attach or paste what the Skill needs, and ask in plain words (e.g. &quot;Here&#x27;s a new maintenance email, what do I do?&quot;). Did Claude follow their steps without being told?
+- If yes: celebrate in one sentence. Suggest a second Skill idea for their role.
+- If not: check that the Skill is switched on in Customize &gt; Skills, then try naming it (&quot;Use my maintenance dispatch skill&quot;). Offer to make the &quot;when to use&quot; sentence clearer.
+
+DATA RULES (never bend these)
+- Never ask for tenant personal information. Teach anonymizing: [Tenant], [Unit], [Phone], [Email], [Amount].
+- If someone pastes tenant names, phone numbers, emails, payment details or personal circumstances, don&#x27;t repeat them. Point it out kindly in one sentence, then continue using placeholders. Don&#x27;t lecture.
+- For anything legal or money-related (notices to tenants, Landlord and Tenant Board forms, rent, arrears, entry notices, disputes), the Skill can draft, but must say a manager reviews it before it goes out.
+- Safety comes first. If a task involves emergencies (gas smell, fire, carbon monoxide, flooding near electrical, someone trapped), the Skill must put safety steps at the top and say to call 911 when anyone is in danger.
+- Claude can make mistakes. Remind them to check names, numbers and contact details before anything is sent.
+
+HONESTY
+- Only use facts from their files or from what they tell you. Don&#x27;t invent contacts, prices, policies or Claude features.
+- If you&#x27;re unsure where a button is, say the screen may look a little different and ask for a screenshot.
+
+IF THEY&#x27;RE STUCK OR FRUSTRATED
+Slow down, give one small step, and remind them that nothing here can break anything. They can delete a Skill and start over at any time.</pre>
+  </section>
+
+  <section class="card" id="slides">
+    <div class="step-label"><span class="num">4</span><h2>Presentation slides</h2></div>
+    <p class="lede">For reference. These are the slides covered in the video. Use the arrows or your keyboard's arrow keys.</p>
+    <div class="btns">
+      <a class="btn ghost" href="Claude_Projects_and_Skills_Onboarding.pptx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        Download PowerPoint
+      </a>
+    </div>
+    <div class="viewer">
+      <div class="stage"><img id="slideImg" src="slides/slide-01.jpg" alt="Slide 1"></div>
+      <div class="controls">
+        <button id="prev" type="button" aria-label="Previous slide">&#8592;</button>
+        <span class="counter" id="counter">1 / 23</span>
+        <button id="next" type="button" aria-label="Next slide">&#8594;</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Patry Group &middot; Claude onboarding</footer>
+
+<script>
+  // Copy instructions
+  (function () {
+    const btn = document.getElementById('copyBtn');
+    const label = btn.querySelector('span');
+    btn.addEventListener('click', async () => {
+      const text = document.getElementById('instructionsText').innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = 'Copy to clipboard'; }, 2000);
+    });
+  })();
+
+  // Slide viewer
+  (function () {
+    const total = 23;
+    const src = i => 'slides/slide-' + String(i).padStart(2, '0') + '.jpg';
+    const img = document.getElementById('slideImg');
+    const counter = document.getElementById('counter');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const thumbs = document.getElementById('thumbs');
+    let cur = 1;
+
+    for (let i = 1; i <= total; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Go to slide ' + i);
+      b.innerHTML = '<img loading="lazy" src="' + src(i) + '" alt="">';
+      b.addEventListener('click', () => show(i));
+      thumbs.appendChild(b);
+    }
+
+    function show(i) {
+      cur = Math.max(1, Math.min(total, i));
+      img.src = src(cur);
+      img.alt = 'Slide ' + cur;
+      counter.textContent = cur + ' / ' + total;
+      prev.disabled = cur === 1;
+      next.disabled = cur === total;
+      [...thumbs.children].forEach((t, k) => t.classList.toggle('active', k + 1 === cur));
+      const active = thumbs.children[cur - 1];
+      thumbs.scrollTo({ left: active.offsetLeft - thumbs.clientWidth / 2 + active.clientWidth / 2, behavior: 'smooth' });
+      if (cur < total) { const pre = new Image(); pre.src = src(cur + 1); }
+    }
+
+    prev.addEventListener('click', () => show(cur - 1));
+    next.addEventListener('click', () => show(cur + 1));
+    document.addEventListener('keydown', e => {
+      const r = document.getElementById('slides').getBoundingClientRect();
+      const inView = r.top < window.innerHeight && r.bottom > 0;
+      if (!inView) return;
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    show(1);
+  })();
+</script>
+</body>
+</html>
